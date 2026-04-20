@@ -1,5 +1,4 @@
 import actionTypes from '../constants/actionTypes';
-//import runtimeEnv from '@mars/heroku-js-runtime-env'
 const env = process.env;
 
 function userLoggedIn(username) {
@@ -33,7 +32,6 @@ export function submitLogin(data) {
         }).then((res) => {
             localStorage.setItem('username', data.username);
             localStorage.setItem('token', res.token);
-
             dispatch(userLoggedIn(data.username));
         }).catch((e) => console.log(e));
     }
